@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原住民族語學習｜台灣 16 族</title>
+<meta name="description" content="認識台灣 16 個官方認定原住民族：分布、人口約略、常用詞彙、閃卡與測驗。資料為教育示意，請以原民會族語教材為準。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#f7f3ec;color:#2b2118;line-height:1.6}
+header{background:linear-gradient(135deg,#7a2e1d,#b3541e 55%,#d98e32);color:#fff;padding:28px 16px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem}header p{margin:0;opacity:.92;font-size:.95rem}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.notice{background:#fff3d6;border:1px solid #e3b959;border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button,.chip{border:1px solid #c9b299;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.95rem}
+.tabs button.on{background:#7a2e1d;color:#fff;border-color:#7a2e1d}
+.chip.on{background:#b3541e;color:#fff}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+input[type=search],select{padding:9px 12px;border:1px solid #c9b299;border-radius:10px;font-size:1rem;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e4d5c0;border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:#b3541e}.card h3{margin:0 0 2px;font-size:1.1rem}.card .en{color:#8a6d4f;font-size:.85rem}
+.card .meta{font-size:.85rem;color:#5c4a36;margin-top:6px}
+.layout{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.layout{grid-template-columns:340px 1fr}}
+.panel{background:#fff;border:1px solid #e4d5c0;border-radius:14px;padding:16px}
+.mapbox{position:relative;background:linear-gradient(#dff0f5,#eef7ee);border-radius:14px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.marker{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#b3541e;color:#fff;font-size:.68rem;cursor:pointer;padding:0;line-height:1}
+.marker.on{background:#7a2e1d;box-shadow:0 0 0 3px #f0c987}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:7px 8px;border-bottom:1px solid #eee0cd;text-align:left}
+.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:1px 8px;background:#efe3d0;color:#6b4e2e}
+.tag.uncertain{background:#fde8e0;color:#9c3d14}
+.flash{perspective:800px;max-width:480px;margin:0 auto}
+.flash-inner{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:2px solid #d9b98a;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.face.back{transform:rotateY(180deg);background:#fdf3e3}
+.face .big{font-size:2rem;font-weight:700}.face .sub{color:#8a6d4f}
+.btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:#7a2e1d;color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:1rem}
+.btn.alt{background:#fff;color:#7a2e1d;border:1px solid #7a2e1d}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #c9b299;border-radius:12px;background:#fff;cursor:pointer;font-size:1rem}
+.opt.right{background:#e2f4e2;border-color:#4c9a4c}.opt.wrong{background:#fde3e3;border-color:#c05050}
+.hidden{display:none}footer{text-align:center;color:#7a6750;font-size:.85rem;padding:24px 16px 36px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stat div{background:#fff;border:1px solid #e4d5c0;border-radius:12px;padding:8px 14px}
+</style>
+</head>
+<body>
+<header>
+<h1>🪶 原住民族語學習</h1>
+<p>認識台灣 16 個官方認定原住民族 — 分布、常用詞、閃卡與小測驗</p>
+</header>
+<div class="wrap">
+<div class="notice">⚠️ 本站詞彙拼寫採常見羅馬拼音近似呈現，各族另有方言差異；標示「近似／示意」者不確定性較高。<strong>資料為教育示意，請以原住民族委員會族語教材與族語老師指導為準。</strong>人口為約略數字（近年官方統計量級），僅供認識規模。</div>
+<div class="stat" id="stats"></div>
+<nav class="tabs" id="tabs">
+<button data-view="explore" class="on">族群探索</button>
+<button data-view="flash">🃏 閃卡</button>
+<button data-view="quiz">❓ 小測驗</button>
+</nav>
+
+<section id="view-explore">
+<div class="controls">
+<input type="search" id="q" placeholder="搜尋族名／地區／詞彙…" aria-label="搜尋">
+<span id="regionChips"></span>
+</div>
+<div class="layout">
+<div>
+<div class="mapbox" id="mapbox" aria-label="台灣分布示意圖">
+<svg viewBox="0 0 200 300" role="img" aria-label="台灣島示意輪廓">
+<path d="M105 12 L128 30 L140 62 L146 100 L142 145 L132 195 L118 240 L100 282 L86 288 L74 245 L60 195 L52 140 L56 92 L70 48 L88 20 Z" fill="#cfe3c0" stroke="#7ba05b" stroke-width="2"/>
+<ellipse cx="172" cy="215" rx="13" ry="20" fill="#cfe3c0" stroke="#7ba05b" stroke-width="2"/>
+<text x="172" y="252" font-size="10" text-anchor="middle" fill="#5c7a45">蘭嶼</text>
+<text x="100" y="160" font-size="11" text-anchor="middle" fill="#5c7a45">台灣（示意）</text>
+</svg>
+</div>
+<p style="font-size:.85rem;color:#7a6750">地圖為示意：圓點約略標示各族主要分布中心，非精確領域範圍。點圓點或卡片查看詳情。</p>
+</div>
+<div>
+<div class="grid" id="cards"></div>
+<div class="panel hidden" id="detail" style="margin-top:16px"></div>
+</div>
+</div>
+</section>
+
+<section id="view-flash" class="hidden">
+<div class="controls" style="justify-content:center">
+<label>族群 <select id="flashGroup"></select></label>
+<label>類別 <select id="flashCat"><option value="">全部</option><option value="greet">問候</option><option value="number">數字</option><option value="nature">自然</option><option value="daily">日常</option></select></label>
+</div>
+<div class="flash" id="flash"><div class="flash-inner">
+<div class="face front"><div class="sub" id="flashFrontSub"></div><div class="big" id="flashFront"></div><div class="sub">點卡片翻面看中文</div></div>
+<div class="face back"><div class="big" id="flashBack"></div><div class="sub" id="flashBackSub"></div></div>
+</div></div>
+<div class="btnrow">
+<button class="btn alt" id="flashPrev">← 上一張</button>
+<span id="flashPos" style="align-self:center"></span>
+<button class="btn" id="flashNext">下一張 →</button>
+<button class="btn alt" id="flashShuffle">🔀 洗牌</button>
+</div>
+</section>
+
+<section id="view-quiz" class="hidden">
+<div class="panel" style="max-width:640px;margin:0 auto">
+<div id="quizBox"></div>
+<div class="btnrow"><button class="btn" id="quizNext">下一題</button><span id="quizScore" style="align-self:center"></span></div>
+</div>
+</section>
+</div>
+<footer>免責聲明：本站為非營利教育示意網站，詞彙、人口與分布均為約略整理，可能有誤；正式學習請以原住民族委員會「族語 E 樂園」等官方教材及各族耆老、族語老師指導為準。尊重各族文化與語言主權。</footer>
+
+<script>
+"use strict";
+/* conf: "ok" 較常見拼寫 / "approx" 近似示意（不確定，僅供認識） */
+function W(zh,word,cat,conf){return{zh:zh,word:word,cat:cat,conf:conf||"approx"};}
+var GROUPS=[
+{id:"amis",name:"阿美族",en:"Amis / Pangcah",region:"東部",area:"花蓮、台東縱谷與海岸，屏東恆春亦有分布",pop:220000,x:66,y:44,lang:"阿美語（南島語系）",intro:"人口最多的原住民族，以母系社會與豐年祭（Ilisin）聞名，歌舞文化豐富。",words:[W("你好","nga'ay ho","greet","ok"),W("謝謝","aray","greet"),W("一","cecay","number","ok"),W("二","tosa","number","ok"),W("三","tolo","number","ok"),W("四","sepat","number","ok"),W("五","lima","number","ok"),W("太陽","cidal","nature","ok"),W("月亮","folad","nature","ok"),W("水","nanom","nature","ok"),W("人","tamdaw","daily","ok"),W("家／房子","loma'","daily")]},
+{id:"atayal",name:"泰雅族",en:"Atayal",region:"北部",area:"桃園、新竹、苗栗、台中、南投、宜蘭山區",pop:96000,x:52,y:22,lang:"泰雅語",intro:"分布最廣的山地民族之一，傳統紋面（ptasan）與織布工藝著名，祖訓 gaga 為生活規範。",words:[W("你好／加油","lokah","greet","ok"),W("謝謝","mhway su'","greet"),W("一","qutux","number","ok"),W("二","sazing","number","ok"),W("三","cyugal","number","ok"),W("四","payat","number","ok"),W("五","magal","number","ok"),W("太陽","wagi","nature"),W("月亮","byacing","nature","ok"),W("水","qsya'","nature"),W("人","tayal","daily","ok"),W("山","rgyax","nature")]},
+{id:"paiwan",name:"排灣族",en:"Paiwan",region:"南部",area:"屏東、台東山區",pop:106000,x:52,y:78,lang:"排灣語",intro:"階級社會與頭目制度、百步蛇圖紋、琉璃珠與雕刻工藝聞名，五 年祭（masalut）為重要祭典。",words:[W("謝謝","masalu","greet","ok"),W("你好","djavadjavai","greet"),W("一","ita","number","ok"),W("二","drusa","number","ok"),W("三","tjalu","number","ok"),W("四","sepatj","number","ok"),W("五","lima","number","ok"),W("太陽","qadaw","nature","ok"),W("月亮","qiljas","nature","ok"),W("水","zaljum","nature","ok"),W("人","caucau","daily"),W("山","gadu","nature")]},
+{id:"bunun",name:"布農族",en:"Bunun",region:"中部",area:"南投、台東、花蓮、高雄山區（中央山脈）",pop:62000,x:50,y:52,lang:"布農語",intro:"以八部合音（pasibutbut）祈禱小米豐收聞名世界，傳統射耳祭（malahtangia）為重要祭儀。",words:[W("謝謝","uninang","greet","ok"),W("你好","mihumisang","greet"),W("一","tasa","number","ok"),W("二","dusa","number","ok"),W("三","tau","number","ok"),W("四","paat","number","ok"),W("五","ima","number","ok"),W("太陽","vali","nature"),W("月亮","buan","nature"),W("水","danum","nature"),W("人","bunun","daily","ok"),W("小米","maduh","daily")]},
+{id:"puyuma",name:"卑南族",en:"Puyuma",region:"東部",area:"台東市周邊（南王、知本等部落）",pop:15000,x:63,y:72,lang:"卑南語",intro:"以少年會所（trakuban）與大獵祭（mangayau）聞名，音樂人才輩出。",words:[W("謝謝","samayan","greet"),W("一","sa","number"),W("二","ruwa","number"),W("三","telu","number"),W("四","pat","number"),W("五","lima","number"),W("太陽","kadaw","nature"),W("水","enay","nature"),W("人","puyuma","daily","ok")]},
+{id:"rukai",name:"魯凱族",en:"Rukai",region:"南部",area:"屏東霧台、高雄茂林、台東卑南山區",pop:13000,x:47,y:74,lang:"魯凱語",intro:"以石板屋、百合花文化與雲豹傳說聞名，階級與貴族制度分明。",words:[W("謝謝","twaomase","greet"),W("一","aka","number"),W("二","drusa","number"),W("三","tolo","number"),W("四","sepate","number"),W("五","lima","number"),W("太陽","vake","nature"),W("水","acalai","nature"),W("百合花","lrikulau","nature")]},
+{id:"tsou",name:"鄒族",en:"Tsou",region:"中部",area:"嘉義阿里山鄉、南投信義鄉",pop:6700,x:44,y:56,lang:"鄒語",intro:"阿里山地區民族，戰祭（mayasvi）與男子會所 kuba 為文化核心。",words:[W("你好","aveoveoyu","greet","ok"),W("謝謝","yokeoasu","greet"),W("一","chihi","number"),W("二","yuso","number"),W("三","tuyu","number"),W("四","supata","number"),W("五","eimo","number"),W("太陽","hie","nature"),W("水","chumu","nature"),W("人","cou","daily","ok")]},
+{id:"saisiyat",name:"賽夏族",en:"Saisiyat",region:"北部",area:"新竹五峰、苗栗南庄、南投",pop:7000,x:44,y:30,lang:"賽夏語",intro:"以矮靈祭（paSta'ay）聞名，兩年一小祭、十年一大祭，祭歌整夜吟唱。",words:[W("你好","'ila'","greet"),W("一","'aehae'","number"),W("二","roSa'","number"),W("三","toLo'","number"),W("四","Sopat","number"),W("五","Laseb","number"),W("太陽","hilaa","nature"),W("水","ralom","nature"),W("人","tatini'","daily")]},
+{id:"yami",name:"雅美族（達悟族）",en:"Yami / Tao",region:"離島",area:"台東蘭嶼",pop:4700,x:86,y:72,lang:"達悟語（雅美語）",intro:"蘭嶼海洋民族，拼板舟、飛魚祭與地下屋文化獨特；「達悟」（Tao，意為人）為族人自稱。",words:[W("謝謝","akmey","greet"),W("你好","kmon","greet"),W("一","asa","number","ok"),W("二","doa","number","ok"),W("三","tlo","number","ok"),W("四","apat","number","ok"),W("五","lima","number","ok"),W("太陽","araw","nature","ok"),W("月亮","vuhan","nature"),W("水","ranom","nature","ok"),W("飛魚","alibangbang","nature"),W("人","tao","daily","ok")]},
+{id:"thao",name:"邵族",en:"Thao",region:"中部",area:"南投日月潭周邊（伊達邵）",pop:850,x:47,y:46,lang:"邵語",intro:"日月潭畔民族，人口稀少，祖靈祭與杵音文化著名，族語復振努力中。",words:[W("一","taha","number"),W("二","tusha","number"),W("三","turu","number"),W("四","shpat","number"),W("五","rima","number"),W("太陽","qilha","nature"),W("水","sazum","nature"),W("人","thau","daily")]},
+{id:"kavalan",name:"噶瑪蘭族",en:"Kavalan",region:"東部",area:"宜蘭、花蓮豐濱（新社部落）",pop:1600,x:62,y:24,lang:"噶瑪蘭語",intro:"原居蘭陽平原，後遷花東海岸，海祭（kisaiz）與香蕉絲編織為重要文化。",words:[W("一","usat","number"),W("二","uzusa","number"),W("三","turu","number"),W("四","uspat","number"),W("五","rima","number"),W("太陽","qilaw","nature"),W("水","zanum","nature"),W("人","qaywan","daily")]},
+{id:"truku",name:"太魯閣族",en:"Truku",region:"東部",area:"花蓮秀林、萬榮、卓溪，太魯閣地區",pop:33000,x:58,y:34,lang:"太魯閣語",intro:"2004 年正名，祖訓 Gaya 為生活核心，傳統織布與紋面文化著名。",words:[W("你好／加油","embiyax","greet","ok"),W("謝謝","mhuway su balay","greet","ok"),W("一","kingal","number","ok"),W("二","dha","number","ok"),W("三","tru","number","ok"),W("四","spat","number","ok"),W("五","rima","number","ok"),W("太陽","hidaw","nature","ok"),W("月亮","idas","nature","ok"),W("水","qsiya","nature","ok"),W("人","seediq","daily")]},
+{id:"sakizaya",name:"撒奇萊雅族",en:"Sakizaya",region:"東部",area:"花蓮市周邊",pop:1100,x:64,y:38,lang:"撒奇萊雅語",intro:"2007 年正名，曾因 1878 年加禮宛事件隱身於阿美族中，火神祭為重要祭儀。",words:[W("你好","nga'ay ho","greet"),W("一","cacay","number"),W("二","tosa","number"),W("三","tolo","number"),W("四","sepat","number"),W("五","lima","number"),W("太陽","cidal","nature"),W("水","nanom","nature"),W("人","tademaw","daily")]},
+{id:"seediq",name:"賽德克族",en:"Seediq",region:"中部",area:"南投仁愛鄉、花蓮",pop:11000,x:50,y:40,lang:"賽德克語",intro:"2008 年正名，祖訓 Gaya 與彩虹橋傳說、紋面文化聞名，霧社事件為重要歷史。",words:[W("你好／加油","embiyax","greet"),W("謝謝","mhuway su","greet"),W("一","kingal","number"),W("二","deha","number"),W("三","teru","number"),W("四","sepac","number"),W("五","rima","number"),W("太陽","hidaw","nature"),W("月亮","idas","nature"),W("水","qsiya","nature"),W("人","seediq","daily","ok")]},
+{id:"hlaalua",name:"拉阿魯哇族",en:"Hla'alua",region:"南部",area:"高雄桃源區（高中、桃源部落）",pop:430,x:46,y:68,lang:"拉阿魯哇語",intro:"2014 年正名，人口稀少，聖貝祭（Miatungusu）為重要祭儀，族語復振中。",words:[W("一","caani","number"),W("二","curua","number"),W("三","tuulu","number"),W("四","supaata","number"),W("五","liima","number"),W("太陽","hlia","nature"),W("水","saaru","nature"),W("人","hla'alua","daily","ok")]},
+{id:"kanakanavu",name:"卡那卡那富族",en:"Kanakanavu",region:"南部",area:"高雄那瑪夏區",pop:390,x:44,y:64,lang:"卡那卡那富語",intro:"2014 年正名，人口最少之一，米貢祭（Mikong）為重要祭儀，族語極度瀕危、復振中。",words:[W("一","cani","number"),W("二","cusa","number"),W("三","tuulu","number"),W("四","suupat","number"),W("五","liima","number"),W("太陽","tia","nature"),W("水","caanu","nature"),W("人","kanakanavu","daily","ok")]}
+];
+var REGIONS=["全部","北部","中部","南部","東部","離島"];
+var CATNAME={greet:"問候",number:"數字",nature:"自然",daily:"日常"};
+function groupById(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return null;}
+function totalWords(){return GROUPS.reduce(function(s,g){return s+g.words.length;},0);}
+function totalPop(){return GROUPS.reduce(function(s,g){return s+g.pop;},0);}
+function fmtPop(n){return n>=10000?("約 "+(Math.round(n/1000)/10)+" 萬人"):("約 "+n.toLocaleString()+" 人");}
+function searchGroups(q,region){
+  q=(q||"").trim().toLowerCase();
+  return GROUPS.filter(function(g){
+    if(region&&region!=="全部"&&g.region!==region)return false;
+    if(!q)return true;
+    var hay=(g.name+" "+g.en+" "+g.area+" "+g.lang+" "+g.words.map(function(w){return w.zh+" "+w.word;}).join(" ")).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+}
+function deckFor(groupId,cat){
+  var g=groupById(groupId);if(!g)return[];
+  return g.words.filter(function(w){return !cat||w.cat===cat;}).map(function(w){return{group:g.name,zh:w.zh,word:w.word,cat:w.cat,conf:w.conf};});
+}
+/* deterministic RNG for quiz/shuffle (seedable for tests) */
+function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function shuffled(arr,rand){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function makeQuiz(seed){
+  var rand=rng(seed==null?Date.now()%100000:seed);
+  var pool=[];GROUPS.forEach(function(g){g.words.forEach(function(w){pool.push({group:g.name,zh:w.zh,word:w.word});});});
+  var item=pool[Math.floor(rand()*pool.length)];
+  var sameZh=pool.filter(function(p){return p.zh===item.zh&&p.word!==item.word;});
+  var distract=shuffled(sameZh,rand).slice(0,3);
+  while(distract.length<3){var p=pool[Math.floor(rand()*pool.length)];if(p.word!==item.word&&!distract.some(function(d){return d.word===p.word;}))distract.push(p);}
+  var options=shuffled([item.word].concat(distract.map(function(d){return d.word;})),rand);
+  return{group:item.group,zh:item.zh,answer:item.word,options:options,
+    question:"「"+item.zh+"」在"+item.group+"語（近似拼寫）怎麼說？"};
+}
+window.__app={GROUPS:GROUPS,REGIONS:REGIONS,CATNAME:CATNAME,groupById:groupById,totalWords:totalWords,totalPop:totalPop,fmtPop:fmtPop,searchGroups:searchGroups,deckFor:deckFor,makeQuiz:makeQuiz,shuffled:shuffled,rng:rng};
+
+/* ---------- UI ---------- */
+var $=function(id){return document.getElementById(id);};
+$("stats").innerHTML="<div>🏝️ <strong>16</strong> 個官方認定族群</div><div>👥 總人口 "+fmtPop(totalPop())+"（約略）</div><div>📖 收錄詞彙 <strong>"+totalWords()+"</strong> 則（近似拼寫）</div>";
+var curRegion="全部",curId=null;
+$("regionChips").innerHTML=REGIONS.map(function(r){return '<button class="chip'+(r==="全部"?" on":"")+'" data-region="'+r+'">'+r+'</button>';}).join(" ");
+Array.prototype.forEach.call(document.querySelectorAll("#regionChips .chip"),function(b){
+  b.onclick=function(){curRegion=b.getAttribute("data-region");
+    Array.prototype.forEach.call(document.querySelectorAll("#regionChips .chip"),function(x){x.classList.toggle("on",x===b);});
+    renderCards();};
+});
+/* map markers */
+var mapbox=$("mapbox");
+GROUPS.forEach(function(g,i){
+  var m=document.createElement("button");m.className="marker";m.textContent=String(i+1);
+  m.title=g.name;m.setAttribute("data-id",g.id);
+  m.style.left=g.x+"%";m.style.top=g.y+"%";
+  m.onclick=function(){selectGroup(g.id,true);};
+  mapbox.appendChild(m);
+});
+function renderCards(){
+  var list=searchGroups($("q").value,curRegion);
+  $("cards").innerHTML=list.length?list.map(function(g){
+    return '<button class="card" data-id="'+g.id+'"><h3>'+g.name+'</h3><div class="en">'+g.en+'</div>'+
+    '<div class="meta">📍 '+g.region+'<br>👥 '+fmtPop(g.pop)+'<br>📖 '+g.words.length+' 個詞</div></button>';
+  }).join(""):'<p>查無符合的族群，換個關鍵字試試。</p>';
+  Array.prototype.forEach.call(document.querySelectorAll("#cards .card"),function(c){
+    c.onclick=function(){selectGroup(c.getAttribute("data-id"),true);};
+  });
+}
+function selectGroup(id,scroll){
+  var g=groupById(id);if(!g)return;curId=id;
+  Array.prototype.forEach.call(document.querySelectorAll(".marker"),function(m){m.classList.toggle("on",m.getAttribute("data-id")===id);});
+  var rows=g.words.map(function(w){
+    return "<tr><td>"+w.zh+"</td><td><strong>"+w.word+"</strong></td><td><span class='tag'>"+CATNAME[w.cat]+"</span></td>"+
+    "<td>"+(w.conf==="ok"?'<span class="tag">常見拼寫</span>':'<span class="tag uncertain">近似／示意</span>')+"</td></tr>";
+  }).join("");
+  var d=$("detail");d.classList.remove("hidden");
+  d.innerHTML="<h2 style='margin:0'>"+g.name+" <small style='color:#8a6d4f'>"+g.en+"</small></h2>"+
+  "<p>"+g.intro+"</p><p>📍 主要分布："+g.area+"（"+g.region+"）<br>👥 人口："+fmtPop(g.pop)+"（約略）<br>🗣️ 語言："+g.lang+"</p>"+
+  "<h3>常用詞彙（羅馬拼音近似）</h3><table><tr><th>中文</th><th>族語</th><th>類別</th><th>可信度</th></tr>"+rows+"</table>"+
+  "<p style='font-size:.85rem;color:#7a6750'>拼寫與發音因方言而異，正式學習請以原民會族語教材為準。</p>"+
+  '<div class="btnrow" style="justify-content:flex-start"><button class="btn" id="goFlash">用'+g.name+'詞彙玩閃卡</button></div>';
+  $("goFlash").onclick=function(){$("flashGroup").value=id;resetDeck();switchView("flash");};
+  if(scroll&&d.scrollIntoView)d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("q").addEventListener("input",renderCards);
+renderCards();selectGroup("amis",false);
+
+/* tabs */
+function switchView(v){
+  ["explore","flash","quiz"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v);});
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.getAttribute("data-view")===v);});
+}
+Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.onclick=function(){switchView(b.getAttribute("data-view"));};});
+
+/* flashcards */
+$("flashGroup").innerHTML=GROUPS.map(function(g){return '<option value="'+g.id+'">'+g.name+"</option>";}).join("");
+var deck=[],deckIdx=0;
+function resetDeck(){deck=deckFor($("flashGroup").value,$("flashCat").value);deckIdx=0;showCard();}
+function showCard(){
+  var f=$("flash");f.classList.remove("flipped");
+  if(!deck.length){$("flashFront").textContent="（無詞彙）";$("flashFrontSub").textContent="";$("flashBack").textContent="";$("flashBackSub").textContent="";$("flashPos").textContent="0 / 0";return;}
+  var c=deck[deckIdx];
+  $("flashFrontSub").textContent=c.group+"・"+CATNAME[c.cat]+(c.conf==="ok"?"":"・近似拼寫");
+  $("flashFront").textContent=c.word;
+  $("flashBack").textContent=c.zh;
+  $("flashBackSub").textContent=c.group+"："+c.word+(c.conf==="ok"?"":"（近似／示意）");
+  $("flashPos").textContent=(deckIdx+1)+" / "+deck.length;
+}
+$("flash").onclick=function(){$("flash").classList.toggle("flipped");};
+$("flashNext").onclick=function(){if(deck.length){deckIdx=(deckIdx+1)%deck.length;showCard();}};
+$("flashPrev").onclick=function(){if(deck.length){deckIdx=(deckIdx-1+deck.length)%deck.length;showCard();}};
+$("flashShuffle").onclick=function(){deck=shuffled(deck,Math.random);deckIdx=0;showCard();};
+$("flashGroup").onchange=resetDeck;$("flashCat").onchange=resetDeck;
+resetDeck();
+
+/* quiz */
+var quiz=null,score=0,answered=0;
+function newQuiz(){
+  quiz=makeQuiz();
+  $("quizBox").innerHTML="<h3 style='margin-top:0'>"+quiz.question+"</h3>"+
+    quiz.options.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+"</button>";}).join("")+
+    '<p id="quizMsg"></p>';
+  Array.prototype.forEach.call(document.querySelectorAll("#quizBox .opt"),function(b){
+    b.onclick=function(){
+      if(b.disabled)return;
+      var chosen=quiz.options[+b.getAttribute("data-i")];
+      answered++;
+      Array.prototype.forEach.call(document.querySelectorAll("#quizBox .opt"),function(x){
+        x.disabled=true;
+        if(quiz.options[+x.getAttribute("data-i")]===quiz.answer)x.classList.add("right");
+      });
+      if(chosen===quiz.answer){score++;$("quizMsg").textContent="✅ 答對了！";}
+      else{b.classList.add("wrong");$("quizMsg").textContent="❌ 正確答案："+quiz.answer+"（近似拼寫）";}
+      $("quizScore").textContent="得分 "+score+" / "+answered;
+    };
+  });
+}
+$("quizNext").onclick=newQuiz;
+newQuiz();
+</script>
+</body>
+</html>
